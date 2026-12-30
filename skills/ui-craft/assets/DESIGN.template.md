@@ -36,6 +36,9 @@ Product, audience, primary job. Concept in one sentence. Signature element. Moti
 |---|---|---|---|---|---|
 | | | | | | |
 
+Searches run:
+Libraries and tools considered (name, URL, chosen or rejected, why):
+
 Directions considered and why one was chosen:
 
 ## Colors

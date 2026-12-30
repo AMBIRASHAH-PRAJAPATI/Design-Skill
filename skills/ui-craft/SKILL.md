@@ -32,13 +32,16 @@ Read the code before proposing anything: framework and version, rendering model,
 Establish product, audience, the primary job of each screen, real content and data, brand, constraints. Ask only what blocks you (max 3 questions); record other assumptions.
 
 ## 2. Research
-`references/research.md`. Log in `design-research.md` (template in `assets/`). Never claim to have seen a page you did not open.
+Start from `references/sources.md`, then **search the web** beyond it for this task: comparable products, patterns, techniques, visual styles, libraries and tools. The lists here are a starting set, not a limit, and go out of date. Open the pages; for UI, look at them or screenshot them. Without web or browser access, say so and ask for links or screenshots. DESIGN.md must list the URLs actually opened.
+
+Method: `references/research.md`. Log in `design-research.md` (template in `assets/`). Never claim to have seen a page you did not open.
 
 ## 3. Direction
 `references/design-judgment.md`. For an open brief, propose 2 directions that differ in layout and type, each with concept, palette, type pair, ASCII wireframe, signature element, motion level. If the user or brand already fixes the direction, propose 1. Swap test: if it would suit an unrelated product unchanged, revise.
 
 ## 4. Decide: DESIGN.md
 Start from `assets/DESIGN.template.md` (worked example: `assets/DESIGN.example.md`; do not reuse its values). Use the project's existing design doc if it has one. Lint: `npx @google/design.md lint DESIGN.md`; if unavailable, check contrast manually and report it.
+Before showing it, check DESIGN.md itself against `references/anti-slop.md` and for self-contradictions.
 For new work or redesigns, **get user approval before building**, unless told to proceed unattended.
 
 ## 5. Build

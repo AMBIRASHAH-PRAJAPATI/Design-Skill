@@ -37,3 +37,9 @@ Depth follows job size. Stop when another reference would not change a decision.
 | Mature systems | astryx.atmeta.com (Meta, open source, beta), Material 3, Apple HIG, Carbon, Polaris, Atlassian, GOV.UK |
 
 Sources change. If one is blocked, needs login or is gone, do not bypass it; search for another or ask for screenshots.
+
+## Discovering new tools, techniques and styles
+1. Search by need: "accessible sortable list library React", "scroll reveal technique CSS", "editorial web design examples".
+2. Look for newer options and native platform features, not only the names you know.
+3. Check the official site or repository: last release, license, price, framework support, accessibility.
+4. Compare 2-3 candidates; adopt one with a stated reason, or none.
