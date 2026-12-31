@@ -55,3 +55,6 @@ Screenshot, then ask: What is seen first? What could be removed? What looks like
 
 ## Exploring a visual style
 When the brief is open, look beyond current web trends: print, signage, editorial and product history, and the subject's own artifacts. Name what you borrow and why it fits.
+
+## Critique scorecard
+Rate each 0 (broken), 1 (acceptable), 2 (deliberate), with one line of evidence from a screenshot: hierarchy, composition, typography, spacing, colour, density, alignment, consistency, interaction clarity, responsiveness, accessibility, product fit, distinctiveness. Fix every 0 first. Distinctive does not mean unconventional.

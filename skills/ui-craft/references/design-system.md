@@ -26,3 +26,10 @@ Anatomy, variants, sizes, states, keyboard behaviour, responsive behaviour, cont
 
 ## Also
 Spacing tokens may scale by breakpoint. Align icons optically with text cap height. Version shared systems (semver) and keep a changelog.
+
+## Design to code
+- With Figma access: read variables, components and variants; map them to code tokens and components by name; list what has no match instead of guessing. Without access, ask for exports or screenshots and mark measurements as estimated.
+- Design files rarely show loading, error, long text, focus or in-between widths: decide these and record them.
+- Token pipeline: one source (DTCG-style JSON or CSS variables) transformed with Style Dictionary when more than one platform or theme needs it.
+- Governance: owner, contribution rule (reuse, extend, then add), deprecation path, visual check on shared changes. Use `assets/component-contract.template.md`.
+- When a design is costly or inaccessible to build, show the trade-off and propose the nearest workable version.

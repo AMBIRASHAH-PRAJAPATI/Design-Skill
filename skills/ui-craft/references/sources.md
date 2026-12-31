@@ -46,3 +46,18 @@ https://github.com/heydamir/unslop · https://github.com/pbakaus/impeccable · h
 
 ## Names without a confirmed official link
 UI Lora, DesignB, Lume. Search for them and confirm with the user before use.
+
+## Typography
+https://www.typewolf.com/ · https://fontsinuse.com/ · https://www.fontshare.com/
+
+## Design systems and standards
+https://carbondesignsystem.com/ · https://polaris.shopify.com/ · https://design-system.service.gov.uk/ · https://designsystem.digital.gov/ · https://www.w3.org/TR/WCAG22/ · Figma Community (check each file's licence)
+
+## More collections
+https://ui.aceternity.com/ · https://www.cult-ui.com/ · https://motion-primitives.com/ · https://shadcn.io/
+
+## Facts relied on
+- Playwright screenshot options: https://playwright.dev/docs/api/class-snapshotassertions
+- Scroll-driven animation support: https://pagecore.net/blog/css-scroll-animations-no-javascript/
+- Cross-document view transitions: https://strictthemes.com/guides/web-design-trends-2027/ (secondary source)
+- Package data: https://registry.npmjs.org/

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete collapse, undo, soft shake, drawn underline</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f6;--fg:#15201f;--card:#fff;--line:#76807f;--act:#14606e;--on:#fff;--bad:#9b1c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#101415;--fg:#e8eeee;--card:#191f20;--line:#7f8b8a;--act:#7cc7d4;--on:#08282e;--bad:#ff9d9d}}
+body{margin:0;font:1rem/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:1rem}
+main{max-width:32rem;margin:auto}
+ul{list-style:none;padding:0}
+li{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s,opacity .15s}
+li>div{overflow:hidden;min-height:0;display:flex;align-items:center;gap:.5rem}
+li button{margin:4px}
+li.out{grid-template-rows:0fr;opacity:0}
+span.name{flex:1;min-width:0;overflow-wrap:anywhere}
+button,input{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 .75rem}
+button.primary{background:var(--act);border-color:var(--act);color:var(--on)}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+a{color:var(--act);display:inline-block;padding:.5rem 0;background:linear-gradient(currentColor 0 0) left 80%/0 2px no-repeat;text-decoration:none;transition:background-size .2s}
+a:hover,a:focus-visible,a[aria-current]{background-size:100% 2px}
+.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+#err{color:var(--bad);min-height:1.5em}
+@media (prefers-reduced-motion:reduce){li,a{transition:none}.shake{animation:none}}
+</style></head><body><main>
+<h1>Files</h1><a href="#files" aria-current="page">All files</a>
+<ul id="files"></ul>
+<p role="status" id="status"></p><button id="undo" hidden>Undo remove</button>
+<form id="f" novalidate><label for="n">File name</label><br><input id="n" aria-describedby="err"> <button class="primary">Add file</button><p id="err"></p></form>
+</main><script>
+const list=document.getElementById('files'),status=document.getElementById('status'),undo=document.getElementById('undo'),f=document.getElementById('f'),n=document.getElementById('n'),err=document.getElementById('err');
+let last;
+function row(name){const li=document.createElement('li'),d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');
+s.className='name';s.textContent=name;b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove '+name);
+b.onclick=()=>{const next=li.nextElementSibling||li.previousElementSibling;li.classList.add('out');li.inert=true;
+last={li,parent:li.parentNode};li.hidden=false;setTimeout(()=>{if(li.classList.contains('out'))li.hidden=true,li.style.display='none'},250);
+status.textContent='Removed '+name;undo.hidden=false;(next?next.querySelector('button'):undo).focus()};
+d.append(s,b);li.append(d);list.append(li)}
+undo.onclick=()=>{const {li}=last;li.style.display='';li.hidden=false;li.inert=false;requestAnimationFrame(()=>li.classList.remove('out'));undo.hidden=true;status.textContent='Restored';li.querySelector('button').focus()};
+f.onsubmit=e=>{e.preventDefault();if(!n.value.trim()){err.textContent='Enter a file name.';n.setAttribute('aria-invalid','true');n.classList.remove('shake');void n.offsetWidth;n.classList.add('shake');n.focus();return}
+err.textContent='';n.removeAttribute('aria-invalid');row(n.value.trim());n.value=''};
+['sample-report.pdf','sample-photo.heic','a-very-long-sample-file-name-without-spaces-to-test-wrapping.csv'].forEach(row);
+</script></body></html>

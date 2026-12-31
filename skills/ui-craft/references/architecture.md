@@ -32,3 +32,8 @@ Externalize strings, allow ~40% text growth, logical CSS properties, mirror dire
 
 ## Privacy
 Ask consent where law requires, with accept and reject equally easy; no dark patterns.
+
+## Module design and refactoring
+- Prefer deep modules: a small interface hiding real behaviour. Deletion test: if removing a module removes complexity, it was a pass-through.
+- Add a seam only when something actually varies across it.
+- Untangling: map imports, check git for files that change together, pick the highest-leverage area, pin behaviour with tests or screenshots, move in small commits, delete dead code and special cases, keep a decision log.

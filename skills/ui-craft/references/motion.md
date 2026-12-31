@@ -43,3 +43,30 @@ Order by hierarchy; parent before children; one thing leads. One engine owns a g
 
 ## Reduced motion
 Replace movement, parallax, zoom, loops and smooth scroll with fade or instant change. Keep state feedback.
+
+## Frequency gate
+| How often seen | Motion |
+|---|---|
+| 100+ a day, keyboard actions | none |
+| Tens a day | barely perceptible |
+| Occasional (dialogs, drawers, toasts) | standard |
+| Rare (success, onboarding) | room for delight |
+
+## Craft rules
+- Respond on pointer-down; commit on release.
+- Never enter from `scale(0)`; start near 0.95 with opacity.
+- `transform-origin` at the trigger for menus and popovers; centre for modals.
+- Enter and exit along the same axis.
+- Retarget from the current on-screen value when interrupted; CSS transitions or springs, not restarting keyframes.
+
+## Springs
+Damping 1.0 = no overshoot; lower = bouncier. Start at damping 1.0, response 0.4s for moves; about 0.8 and 0.3s for drag-released sheets. Bounce only after a gesture supplied momentum.
+
+## Gestures
+Two phases. **Track:** move 1:1 with the pointer, pointer capture, small intent threshold (~10px), no per-move framework state, rubber-band at limits. **Release:** use velocity as well as distance, spring from that velocity; treat `pointercancel` as cancel. Set `touch-action` for the axis. Provide a button alternative. Test on a real phone.
+
+## Name the effect
+When a user describes motion loosely, offer the term: pop in, stagger, shared element, layout animation, clip-path reveal, mask, parallax, number roll, rubber-banding, momentum, spring, crossfade, morph. Say when a match is approximate.
+
+## Motion review modes
+Choose one: review (approve or block), audit (ranked plan), find missing, remove excess, fix interruption, fix frame drops. Report before changing when only asked to look.

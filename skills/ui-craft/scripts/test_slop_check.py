@@ -14,6 +14,8 @@ class T(unittest.TestCase):
     def test_visible_copy(self):
         self.assertIn("copy", keys("<h1>Unlock your potential</h1>"))
         self.assertIn("copy", keys("<p>\n  Supercharge the team\n</p>"))
+    def test_content_phrases(self):
+        self.assertIn("copy", keys("<p>Look no further for hassle-free tools</p>"))
     def test_anchor_not_color(self):
         self.assertNotIn("hex", keys('<a href="#facade">x</a>'))
     def test_color(self):
@@ -30,6 +32,19 @@ class T(unittest.TestCase):
         self.assertTrue({"eyebrow", "side-bar", "off-grid", "pulse", "emoji"} <= found)
     def test_on_grid_ok(self):
         self.assertNotIn("off-grid", keys('<p className="mt-[16px] p-4">x</p>'))
+
+    def test_token_definition_ok(self):
+        self.assertNotIn("hex", keys(":root{--a:#fff;--b:#000000}", "a.html"))
+
+    def test_native_controls(self):
+        self.assertIn("native-control", keys("<select><option>a</option></select>"))
+        self.assertNotIn("native-control", keys("<input type=\"file\" />", "components/ui/dropzone.tsx"))
+    def test_password(self):
+        self.assertIn("password-toggle", keys('<Input type="password" />'))
+        self.assertNotIn("password-toggle", keys('<Input type={show ? "text" : "password"} />'))
+    def test_browser_dialog(self):
+        self.assertIn("browser-dialog", keys("if (confirm('Delete?')) go()"))
+        self.assertNotIn("browser-dialog", keys("await dialog.confirm('x')"))
 
 if __name__ == "__main__":
     unittest.main()

@@ -73,6 +73,23 @@ Duration and easing tokens, what animates, what never does, reduced-motion behav
 Tone, terms to use and avoid, button and error patterns, sources for every number and quote.
 
 ## Components
+**Control inventory (complete before building).** Delete rows the product does not need.
+
+| Control | Source (existing / library name / custom) | Variants | Notes |
+|---|---|---|---|
+| Input, input group | | | |
+| Password with eye toggle | | | |
+| OTP | | | |
+| Select, combobox | | | |
+| Checkbox, radio, switch, slider | | | |
+| Date picker | | | |
+| File dropzone | | | |
+| Button | | | |
+| Toast | | | |
+| Badge | | | |
+| Dialog, alert dialog, drawer | | | |
+| Tooltip, popover, menu | | | |
+
 For each: variants, sizes, all states, behaviour, copy rule.
 Buttons, links, inputs and validation, select, checkbox/radio/switch, cards, tables, tooltip, popover, toast, banner, dialog and alert dialog (header, body, footer), drawer, navbar, sidebar, footer, tabs, pagination, skeleton, spinner, progress, empty, error, badges.
 

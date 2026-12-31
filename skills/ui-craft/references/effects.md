@@ -60,22 +60,7 @@ Gate with `@media (hover:hover) and (pointer:fine)` and reduced motion. `pointer
 Pulse to confirm (once, after success) · icon crossfade with slight blur · icon morph (menu/close, play/pause, plus/minus) · number roll (real values) · progressive blur · glow border · spring overshoot · staggered entrance · velocity-based skew or speed (clamp it) · rubber band past the edge / elastic overscroll · stage focus (dim, blur or scale down the rest while keeping it readable) · interruptible transitions · animated menus · tooltips, popovers, toasts · expandable cards and layout animation.
 
 ## Interface interaction patterns
-All: interruptible, 150-300ms or a soft spring, reduced motion swaps movement for fade or instant.
-
-| Pattern | Build | Use / guard |
-|---|---|---|
-| Drag lift | on pickup scale 1.02-1.05 and raise shadow; placeholder holds the slot; FLIP neighbours | reordering; keyboard or move buttons too |
-| Avatar fan-out | stacked avatars spread with stagger on hover, focus or tap | real people only; names accessible; "+N" opens list |
-| Toast stack | newest in front, older scaled and offset; expand on hover/focus | cap visible count; pause timers on hover/focus; errors persist |
-| Swipe actions | row follows finger, actions revealed, threshold commits, else springs back; touch-action: pan-y | visible menu alternative; undo for destructive |
-| Checkmark draw | SVG stroke-dashoffset after confirmed success | announce status in text |
-| Carousel depth | side slides scaled, dimmed, offset by distance from center | buttons and keyboard; no forced autoplay |
-| Delete collapse | fade, then collapse the row (grid-template-rows or FLIP), move focus to neighbour | offer undo; restore in place |
-| Growing card | card expands into detail (layoutId or View Transitions) | focus moves in and returns; Escape closes |
-| Shrinking headline | large title reduces into header as you scroll (scale, scroll-driven) | no layout jump; one h1 |
-| Drawn underline | scaleX from the left, or SVG path draw | on hover and focus; current page stays marked |
-| Gallery stretch | hovered or focused panel grows, siblings narrow | exception to transform-only: contain it and measure; stacked on mobile |
-| Soft shake | 3 small decaying offsets (≤6px, ~300ms) on a rejected action | always with error text; never on every keystroke |
+Drag lift, avatar fan-out, toast stack, swipe actions, checkmark draw, carousel depth, delete collapse, growing card, shrinking headline, drawn underline, gallery stretch and soft shake are documented in `interaction-patterns.md`.
 
 ## Recipe: magnetic button
 Use on a few hero-level actions, never dense toolbars or forms. Move only an inner layer so the hit area stays still. In radius R (about button width): offset = (pointer - center) * s * (1 - d/R), s = 0.2-0.4, clamp to 8px. Spring back on leave. Enable only for hover + fine pointer and no reduced motion. One rAF loop, cache the rect (refresh on scroll and resize), transform only. Check that clicking the edge still works.

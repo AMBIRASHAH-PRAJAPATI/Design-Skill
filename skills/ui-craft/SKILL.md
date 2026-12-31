@@ -5,7 +5,7 @@ description: Design-and-engineering workflow for front-end work in any framework
 
 # UI Craft
 
-Design first, code second. Produce an interface that belongs to this product, behaves predictably and is verified.
+Design first, code second. Web front end only: not backend, databases, server auth, infrastructure, native apps or games (consuming their APIs is in scope). Produce an interface that belongs to this product, behaves predictably and is verified.
 
 `SKILL_DIR` below means the folder containing this file. Run scripts with that full path from the project directory.
 
@@ -28,6 +28,7 @@ Design first, code second. Produce an interface that belongs to this product, be
 Refining keeps identity, behaviour, copy and everything out of scope. Redesigning keeps content and function and replaces the look; do not half-polish the old one.
 
 ## 1. Inspect and understand
+Classify the task and, for open briefs, ask in rounds: `references/discovery.md`.
 Read the code before proposing anything: framework and version, rendering model, routing, package manager, component library, styling and tokens, fonts, icons, form/data/state tools, tests, lint. Run the app and look at it if you can. Note what to reuse and what is inconsistent.
 Establish product, audience, the primary job of each screen, real content and data, brand, constraints. Ask only what blocks you (max 3 questions); record other assumptions.
 
@@ -50,30 +51,43 @@ Order: tokens, primitives, composed components, layouts, pages, states, motion. 
 Read only what the task needs:
 | Task involves | Read |
 |---|---|
-| tokens, themes, variants | `references/design-system.md` |
-| buttons, forms, dialogs, feedback, tables | `references/components.md` |
-| page layout, navigation, app flows | `references/patterns.md` |
-| hover, drag, swipe, toast, cursor, scroll, text, WebGL effects | `references/effects.md` |
-| any animation or transition | `references/motion.md` |
-| adding a dependency | `references/libraries.md` |
-| headlines, labels, errors, any UI text | `references/copy.md` |
-| illustration, second-opinion audit, other design skills | `references/companion-skills.md` |
-| files, state, data, security, SEO, i18n | `references/architecture.md` |
-| any interactive UI | `references/accessibility.md` |
+| tokens, themes, design-to-code | `references/design-system.md` |
+| fonts, colour, OKLCH, dark mode | `references/typography-color.md` |
+| layout, responsive, browser support | `references/layout-responsive.md` |
+| **any control or field (always read)** | `references/component-catalog.md` |
+| buttons, forms, dialogs, tables | `references/components.md` |
+| page structure, navigation, app flows | `references/patterns.md` |
+| any animation, gesture or transition | `references/motion.md` |
+| drag, swipe, toast, delete, card and similar patterns | `references/interaction-patterns.md` |
+| cursor, scroll, text, WebGL effects | `references/effects.md` |
+| icons, SVG, logos, illustration | `references/icons-illustration.md` |
+| charts and data | `references/dataviz.md` |
+| UI text | `references/copy.md` |
+| **any site text the user has not supplied** (always read) | `references/content-writing.md` |
+| files, state, refactoring, security, SEO, i18n | `references/architecture.md` |
+| CLS, speed, React performance | `references/performance.md` |
+| interactive UI | `references/accessibility.md` |
+| dependencies | `references/libraries.md`, then `references/libraries-verified.md` |
+| video, audio, Lottie | `references/multimedia.md` |
+| hand-drawn style (only if the brief fits) | `references/handdrawn.md` |
+| other design skills | `references/specialist-skills.md` |
 
 ## 6. Verify
-Follow `references/qa.md`:
+Scale checks to the job: a fix needs the affected view and states. Follow `references/qa.md`:
 1. `python SKILL_DIR/scripts/slop_check.py <src>`
 2. `python SKILL_DIR/scripts/visual_audit.py <url>` and **look at the screenshots**
 3. Exercise flows and states; check keyboard and reduced motion
 4. `references/anti-slop.md`
-5. Fix, re-run, repeat until acceptance checks pass
+5. Break it with worst-case data; check colour pairs with `python SKILL_DIR/scripts/contrast.py`
+6. Fix, re-run, repeat until acceptance checks pass
 
-Report: what changed, references used, libraries added and why, checks run with results, what was **not** verified, placeholders to replace. A clean script run is not proof of good design.
+Use `assets/qa-report.template.md`. Report: what changed, references used, libraries added and why, checks run with results, what was **not** verified, placeholders to replace. A clean script run is not proof of good design.
 
 ## Always
+- **No browser-default controls.** Use themed library or project components: password with an eye button inside the field, segmented OTP input, themed select, dropzone, toasts, badges. List them with their source in DESIGN.md before building.
 - No invented testimonials, logos, statistics, ratings, claims or progress. Use real data or a marked placeholder.
 - Every control has hover, focus-visible, active, disabled and (if async) pending states. Every data view has loading, empty, error and success.
 - Keyboard and touch work; reduced motion is honoured.
 - One signature effect per page.
 - Study references; do not copy their design, text or assets. Check licenses of copied code.
+- Examples: `examples/walkthrough.md`, `examples/patterns-demo.html`. Templates: `assets/brief.template.md`, `assets/component-contract.template.md`, `assets/motion-spec.template.md`.

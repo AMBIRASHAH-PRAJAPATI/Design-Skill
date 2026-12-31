@@ -3,10 +3,10 @@
 Add `slop-ok` on a line to accept it."""
 import re, sys, pathlib
 
-EXT = {".tsx", ".jsx", ".ts", ".js", ".vue", ".svelte", ".astro", ".html", ".css", ".scss", ".json"}
+EXT = {".tsx", ".jsx", ".ts", ".js", ".vue", ".svelte", ".astro", ".html", ".css", ".scss", ".json", ".mdx"}
 SKIP = {"node_modules", ".git", "dist", "build", ".next", ".nuxt", "coverage", "out", "vendor"}
 TOKEN_FILES = re.compile(r"(tokens?|theme|globals|tailwind\.config)", re.I)
-WORDS = r"\b(elevate|unlock|seamless(ly)?|supercharge|empower|revolutioni[sz]e|effortless(ly)?|world-class|next-gen(eration)?|game.?changer)\b"
+WORDS = r"\b(elevate|unlock|seamless(ly)?|supercharge|empower|revolutioni[sz]e|effortless(ly)?|world-class|next-gen(eration)?|game.?changer|delve|cutting-edge|hassle-free|look no further|in today's (digital|fast-paced) world)\b"
 RULES = [
     ("gradient", r"\b(from|via|to)-(purple|violet|indigo|fuchsia|pink)-\d+|linear-gradient\([^;]*\b(purple|violet|indigo)\b", "stock purple gradient"),
     ("gradient-text", r"bg-clip-text|background-clip:\s*text", "gradient headline text"),
@@ -71,10 +71,21 @@ def scan(path, text):
         if re.search(r"\boutline-none\b|outline:\s*(none|0)\b", line) and not re.search(r"focus(-visible)?:(ring|outline|border|shadow)", line):
             add(n, "focus", "confirm a visible focus style replaces the outline")
         if not TOKEN_FILES.search(path.name) and path.suffix != ".json" and not re.match(r"\s*--[\w-]+\s*:", line):
-            m = HEX.search(LINKISH.sub("", line))
+            m = HEX.search(re.sub(r"--[\w-]+\s*:\s*#[0-9a-fA-F]+", "", LINKISH.sub("", line)))
             if m:
                 add(n, "hex", "raw color; use a token", m.group(0))
+    primitive = {"ui", "primitives"} & {x.lower() for x in path.parts[:-1]}
+    if path.suffix in {".tsx", ".jsx", ".vue", ".svelte"} and not primitive:
+        for n, name, tag in tags(text, "select|input"):
+            if name == "select" or re.search(r"\btype=[\"'](file|checkbox|radio|range|date|time|color)[\"']", tag):
+                add(n, "native-control", "browser-default control; use the themed component", tag.replace("\n", " "))
     if markup:
+        for n, name, tag in tags(text, "input|Input"):
+            if re.search(r"\stype=[\"']password[\"']", tag):
+                add(n, "password-toggle", "fixed password type; add an eye toggle inside the field", tag.replace("\n", " "))
+        for n, line in enumerate(lines, 1):
+            if re.search(r"(?<![\w.])(window\.)?(alert|confirm|prompt)\(\s*[\"'`]", line):
+                add(n, "browser-dialog", "use a dialog or toast", line.strip())
         for n, name, tag in tags(text, "img|Image"):
             if not re.search(r"\balt\b|\{\.\.\.", tag):
                 add(n, "img-alt", "image without alt", tag.replace("\n", " "))
