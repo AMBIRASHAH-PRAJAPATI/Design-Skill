@@ -16,19 +16,39 @@ Design first, code second. Web front end only: not backend, databases, server au
 4. Consistency
 5. Visual novelty and motion
 
-## Size the job
-| Size | Examples | Do |
-|---|---|---|
-| Fix | bug, copy, one component | 1 (light), 5, 6. Follow what exists. |
-| Feature | new page or flow | 1, 2 (focused), 4 (extend), 5, 6 |
-| New / redesign | new product or look | all steps |
-
 ## Name the surface
 **Persuade** (landing, pricing): distinct and bold. **Operate** (apps, tools, dashboards): scannable and familiar. **Read** (docs, articles): comprehension first. **Experience** (portfolio, showcase): the work leads, chrome recedes.
 Refining keeps identity, behaviour, copy and everything out of scope. Redesigning keeps content and function and replaces the look; do not half-polish the old one.
 
+## Start gate
+State mode, surface, the skill files read and the planned steps, then continue. Stop only where the path says "approval" (skip it if the user said to proceed unattended). For a Fix, one line is enough.
+
+| Mode | Path |
+|---|---|
+| New | brief, research, 2 directions (1 if already fixed), DESIGN.md, approval, build, verify |
+| Redesign | list what must survive (content, flows, URLs, analytics, SEO), then the New path; do not half-polish the old look |
+| Enhance (new feature or page, visual upgrade) | find the closest existing screen, inspect, focused research, propose, approval, update DESIGN.md, build, verify |
+| Fix (bug, copy, one component) | follow what exists, reproduce and screenshot, fix only that, verify affected states |
+| Review | inspect and report; change nothing |
+| Refactor | capture behaviour with tests or screenshots, change structure, compare |
+
+- Read every file the task table points to, in full. Read the whole skill when the user asks.
+- A skipped rule needs a stated reason. The user's examples are symptoms: check the rest of the scope for the same problem.
+- Never claim to have read, run, opened or tested something you did not. If work is too big for one reply, say what is left.
+- Before saying "done", run step 6 (scaled to the mode) and report what was not verified.
+
+## Deep mode
+Only when the user says "deep mode" or asks for this depth. It adds to the mode's path and overrides "read only what the task needs" and the scaling of checks and research. No code changes before approval. Stop after each stage for approval, even if the path has none and even if told to proceed unattended.
+
+1. **Skill:** list every file in this skill's folder with its line count by command, then read each in full. Table: file, main rules, last point in the file, applies or why not. Then a checklist of applicable obligations with sources, used in later stages, and any conflicts with the request.
+2. **Product:** follow `references/discovery.md`, fill `assets/brief.template.md`, run the step 6 checks on every route (report only, fix nothing yet) and open the screenshots. Exercise each state by hand with worst-case data. One row per screen or tool: every control and action, default or on demand, missing states and motion, fix, priority. Also cover navigation, search, footer, theme switching, scrolling, mobile and all site text, and score with the critique scorecard (`references/design-judgment.md`). No grouping or "etc.". No existing product: mark this not applicable.
+3. **Research:** a ledger for every link in `references/sources.md`: opened (what was seen), blocked (why) or not relevant (why). A search snippet is not opened, and a script loading a page is not seeing it: record something observed. Then search beyond it, per `references/research.md`.
+4. **Decide:** DESIGN.md with control inventory, motion spec and an acceptance check for each complaint or goal.
+
+After approval, build, verify until checks pass and fill `assets/qa-report.template.md`. For Review, stop after stage 3 and report. Label findings (see research.md). Never bypass a login or paywall. Ask before installing or running third-party skills or tools. If a stage is too big for one reply, continue in parts.
+
 ## 1. Inspect and understand
-Classify the task and, for open briefs, ask in rounds: `references/discovery.md`.
+For open briefs, ask in rounds: `references/discovery.md`.
 Read the code before proposing anything: framework and version, rendering model, routing, package manager, component library, styling and tokens, fonts, icons, form/data/state tools, tests, lint. Run the app and look at it if you can. Note what to reuse and what is inconsistent.
 Establish product, audience, the primary job of each screen, real content and data, brand, constraints. Ask only what blocks you (max 3 questions); record other assumptions.
 

@@ -1,14 +1,6 @@
 # Understand the task
 
-## Classify
-| Type | Extra step |
-|---|---|
-| Bug or visual defect | reproduce and screenshot first |
-| Feature in existing product | find the closest existing screen and follow it |
-| New product or page | brief (`assets/brief.template.md`), research, direction |
-| Redesign | inventory what must survive: content, flows, URLs, analytics, SEO |
-| Review only | report findings; change nothing |
-| Refactor | behaviour unchanged; tests or screenshots before and after |
+Pick the mode from the Start gate in `SKILL.md` first.
 
 ## Questions in rounds (adapted from the grilling method)
 Use when the brief has open decisions that would change the build, or the user asks to be grilled.
